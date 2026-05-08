@@ -13,6 +13,6 @@ APIs:
 
 Contact Email: dwei4@umd.edu
 
-Deployed App Link: Add your deployed Render link here
+Deployed App Link: https://terp-road-trip.onrender.com/
 
 AI Use: ChatGPT
