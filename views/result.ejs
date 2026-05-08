@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Your Terp Road Trip</title>
+
+  <!-- Leaflet CSS for map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <main class="result-page">
+    <section class="result-header">
+      <h1><%= trip.name %>'s Terp Road Trip</h1>
+
+      <p>
+        From <strong>University of Maryland, College Park</strong>
+        to <strong><%= trip.homeCity %>, <%= trip.homeState %></strong>
+      </p>
+
+      <p class="driving-time">
+        Estimated driving time: <strong><%= trip.drivingTime %></strong>
+      </p>
+
+      <div class="button-row">
+        <a href="/" class="button-link">Plan Another Trip</a>
+        <a href="/recent-trips" class="button-link secondary">View Recent Trips</a>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <h2>States on Your Route</h2>
+
+      <p>These states are highlighted in purple on the map:</p>
+
+      <div class="state-list">
+        <% trip.routeStates.forEach(function(state) { %>
+          <span class="state-pill"><%= state %></span>
+        <% }); %>
+      </div>
+
+      <div id="map"></div>
+    </section>
+
+    <section class="flowers-section">
+      <h2>State Flowers Along the Way</h2>
+
+      <div class="flower-grid">
+        <% flowersOnRoute.forEach(function(item) { %>
+          <div class="flower-card">
+            <img 
+              src="<%= item.image %>" 
+              alt="<%= item.flower %> flower from <%= item.state %>"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x400/eaddff/4b148c?text=<%= encodeURIComponent(item.flower) %>';"
+            >
+
+            <div class="flower-card-text">
+              <h3><%= item.state %></h3>
+              <p><%= item.flower %></p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </section>
+  </main>
+
+  <!-- Leaflet JS for map -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Main map JS -->
+  <script src="/js/map.js"></script>
+</body>
+</html>

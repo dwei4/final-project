@@ -1,0 +1,20 @@
+{
+  "name": "terp-road-trip",
+  "version": "1.0.0",
+  "description": "A Node.js app that shows a student's road trip from UMD to their home state and displays state flowers along the route.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

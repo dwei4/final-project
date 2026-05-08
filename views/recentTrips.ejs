@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Recent Terp Road Trips</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <main class="recent-page">
+    <section class="recent-header">
+      <h1>Recent Terp Road Trips</h1>
+      <p>Here are the most recent trips students planned from University of Maryland, College Park.</p>
+
+      <div class="button-row">
+  <a href="/" class="button-link">Plan a New Trip</a>
+
+  <% if (trips.length > 0) { %>
+    <form action="/delete-history" method="POST" class="delete-form">
+      <button 
+        type="submit" 
+        class="delete-button"
+        onclick="return confirm('Are you sure you want to delete all trip history?');"
+      >
+        Delete History
+      </button>
+    </form>
+  <% } %>
+</div>
+    </section>
+
+    <section class="recent-list">
+      <% if (trips.length === 0) { %>
+        <div class="empty-card">
+          <p>No trips have been submitted yet.</p>
+        </div>
+      <% } else { %>
+        <% trips.forEach(function(trip) { %>
+          <div class="recent-card">
+            <h2><%= trip.name %></h2>
+
+            <p>
+              <strong>Home:</strong>
+              <%= trip.homeCity %>, <%= trip.homeState %>
+            </p>
+
+            <p>
+              <strong>Estimated Driving Time:</strong>
+              <%= trip.drivingTime %>
+            </p>
+
+            <p>
+              <strong>States on Route:</strong>
+              <%= trip.routeStates.join(" → ") %>
+            </p>
+
+            <p class="date-text">
+              Submitted on:
+              <%= trip.createdAt.toLocaleDateString() %>
+            </p>
+          </div>
+        <% }); %>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>
